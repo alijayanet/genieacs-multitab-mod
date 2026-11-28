@@ -235,8 +235,8 @@ Ikuti panduan interaktif di layar untuk mengisi Token Telegram, Chat ID, Nomor A
 ## 🌐 Akses Web UI & Port Default
 
 * **Alamat Web UI** : `http://<IP-SERVER>:3000`
-* **Default Username** : `admin`
-* **Default Password** : `admin` *(dapat diubah di menu Admin -> Users)*
+* **Default Username** : `alijaya` atau admin
+* **Default Password** : `060111` atau admin *(dapat diubah di menu Admin -> Users)*
 * **CWMP ACS URL** : `http://<IP-SERVER>:7547` (Gunakan URL ini pada settingan TR-069 di modem klien)
 
 ---
