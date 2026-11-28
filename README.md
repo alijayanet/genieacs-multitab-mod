@@ -28,11 +28,11 @@ Project ini dikembangkan, dioptimasi, dan dipelihara secara resmi oleh **ALIJAYA
 | :---: | :---: |
 | ![Dashboard Overview Donat](screenshots/overview-donut.png) | ![Dashboard Overview Progress Bar](screenshots/overview-progressbar.png) |
 
-| Daftar Perangkat ONU (Summary Bento) | Peta ODP & Klien |
+| Daftar Perangkat ONU (Summary Bento) | Fitur Upload Logo Aplikasi |
 | :---: | :---: |
 | ![Daftar Perangkat ONU](screenshots/devices-bento.png) | ![Peta ODP dan Klien](screenshots/peta-odp.jpg) |
 
-| Fitur Upload Logo Aplikasi |
+| Peta ODP Client |
 | :---: |
 | ![Upload Logo Aplikasi](screenshots/upload-logo.jpg) |
 
