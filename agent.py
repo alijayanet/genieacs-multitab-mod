@@ -5264,6 +5264,52 @@ class BotConfigHandler(BaseHTTPRequestHandler):
                 "reply": clean_chat
             })
             return
+        if path in ("/api/upload-logo", "/bot-proxy/api/upload-logo"):
+            import base64 as _b64
+            import glob as _glob
+            pub_dir = "/usr/lib/node_modules/genieacs/public"
+            meta_path = os.path.join(pub_dir, "custom-logo.json")
+            if req.get("reset"):
+                for old_f in _glob.glob(os.path.join(pub_dir, "custom-logo.*")):
+                    try:
+                        os.remove(old_f)
+                    except Exception:
+                        pass
+                self.send_json({"ok": True, "url": ""})
+                return
+            data_url = str(req.get("dataUrl") or "")
+            m = re.match(r"^data:image/(png|jpeg|jpg|webp|svg\+xml);base64,(.+)$", data_url, re.DOTALL)
+            if not m:
+                self.send_json({"ok": False, "error": "Format gambar harus PNG, JPG, WEBP, atau SVG."})
+                return
+            ext_map = {"png": "png", "jpeg": "jpg", "jpg": "jpg", "webp": "webp", "svg+xml": "svg"}
+            ext = ext_map.get(m.group(1), "png")
+            try:
+                raw_bytes = _b64.b64decode(m.group(2))
+            except Exception:
+                self.send_json({"ok": False, "error": "Data base64 gambar tidak valid."})
+                return
+            if len(raw_bytes) > 2 * 1024 * 1024:
+                self.send_json({"ok": False, "error": "Ukuran logo maksimal 2 MB."})
+                return
+            for old_f in _glob.glob(os.path.join(pub_dir, "custom-logo.*")):
+                try:
+                    os.remove(old_f)
+                except Exception:
+                    pass
+            fname = f"custom-logo.{ext}"
+            fpath = os.path.join(pub_dir, fname)
+            with open(fpath, "wb") as lf:
+                lf.write(raw_bytes)
+            os.chmod(fpath, 0o644)
+            ver = int(time.time())
+            logo_url = f"/{fname}?v={ver}"
+            with open(meta_path, "w", encoding="utf-8") as mf:
+                json.dump({"url": logo_url}, mf)
+            os.chmod(meta_path, 0o644)
+            self.send_json({"ok": True, "url": logo_url})
+            return
+
         if path in ("/api/device/reboot", "/bot-proxy/api/device/reboot"):
             dev_id = req.get("device_id") or req.get("_id") or req.get("id")
             if not dev_id:
