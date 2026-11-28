@@ -22,6 +22,22 @@ Project ini dikembangkan, dioptimasi, dan dipelihara secara resmi oleh **ALIJAYA
 
 ---
 
+## 📸 Tampilan Dashboard UI Modern (Dual Mode & Responsive)
+
+| Dashboard Overview (Donat) | Dashboard Overview (Progress Bar) |
+| :---: | :---: |
+| ![Dashboard Overview Donat](screenshots/overview-donut.png) | ![Dashboard Overview Progress Bar](screenshots/overview-progressbar.png) |
+
+| Daftar Perangkat ONU (Summary Bento) | Peta ODP & Klien |
+| :---: | :---: |
+| ![Daftar Perangkat ONU](screenshots/devices-bento.png) | ![Peta ODP dan Klien](screenshots/peta-odp.jpg) |
+
+| Fitur Upload Logo Aplikasi |
+| :---: |
+| ![Upload Logo Aplikasi](screenshots/upload-logo.jpg) |
+
+---
+
 ## 🌟 Masalah pada GenieACS Standar vs Solusi Mod Ini
 
 | Fitur | GenieACS Standar Bawaan | GenieACS Multi-Tab Mod (ALIJAYA NET) |
