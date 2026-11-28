@@ -4424,7 +4424,7 @@ def apply_system_update():
                     if os.path.exists(peta_src):
                         shutil.copy2(peta_src, os.path.join(pub, "peta.html"))
                         log("  ✓ peta.html berhasil diperbarui.")
-                    if os.path.exists(app_src):
+                    if not os.path.exists(tar_file) and os.path.exists(app_src):
                         shutil.copy2(app_src, os.path.join(pub, "app.js"))
                         log("  ✓ app.js berhasil diperbarui.")
                     voice_src = os.path.join(repo_dir, 'public', 'voice.html')
@@ -4463,18 +4463,12 @@ def apply_system_update():
         except Exception as e_db:
             log(f"  ⚠️ MongoDB config update: {e_db}")
 
-        log("🔄 [4/5] Me-restart service genieacs-ui...")
-        subprocess.run(["systemctl", "restart", "genieacs-ui"], check=True, timeout=15)
-        log("  ✓ genieacs-ui aktif.")
-
-        try:
-            subprocess.run(["systemctl", "try-restart", "genieacs-whatsapp"], timeout=10)
-        except Exception:
-            pass
-
-        log("🚀 [5/5] Menjadwalkan restart service genieacs-agent dalam 2 detik...")
-        subprocess.Popen(["bash", "-c", "sleep 2 && systemctl restart genieacs-agent"])
-        log("  ✓ Selesai! Sistem akan memuat ulang halaman secara otomatis.")
+        log("🔄 [4/5] Menjadwalkan restart service (genieacs-ui, whatsapp, agent) dalam 2 detik...")
+        subprocess.Popen(
+            ["bash", "-c", "sleep 2 && systemctl restart genieacs-ui && systemctl try-restart genieacs-whatsapp && systemctl restart genieacs-agent"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True
+        )
+        log("🚀 [5/5] Selesai! Service sedang restart di latar belakang, halaman akan dimuat ulang otomatis.")
 
         return {
             "success": True,
