@@ -4409,7 +4409,7 @@ def apply_system_update():
             genie_target = os.path.join(node_dir, "genieacs")
             if os.path.exists(genie_target):
                 if os.path.exists(tar_file):
-                    tar_cmd = subprocess.run(["tar", "-zxf", tar_file, "-C", node_dir + "/"], capture_output=True, text=True, timeout=30)
+                    tar_cmd = subprocess.run(["tar", "-zxf", tar_file, "--exclude=custom-logo.*", "-C", node_dir + "/"], capture_output=True, text=True, timeout=30)
                     if tar_cmd.returncode == 0:
                         log(f"  ✓ genieacs_ui_mod.tar.gz diekstrak ke {node_dir}/.")
                     bin_dir = os.path.join(genie_target, "bin")
@@ -4435,6 +4435,15 @@ def apply_system_update():
                         except Exception:
                             pass
                         log('  ✓ voice.html (Voice AI Assistant) berhasil diperbarui.')
+                    for _html_name in ('mywifi.html', 'donasi.html'):
+                        _hsrc = os.path.join(repo_dir, 'public', _html_name)
+                        if os.path.exists(_hsrc):
+                            try:
+                                shutil.copy2(_hsrc, os.path.join('/opt/genieacs-agent/public', _html_name))
+                                shutil.copy2(_hsrc, os.path.join(pub, _html_name))
+                                log(f'  ✓ {_html_name} berhasil diperbarui.')
+                            except Exception:
+                                pass
 
         # Update VirtualParameters (VlanID, pppoeUsername) & cache di MongoDB
         try:
@@ -5057,6 +5066,26 @@ class BotConfigHandler(BaseHTTPRequestHandler):
             self.send_html(get_customer_portal_html())
             return
 
+        if path in ("/custom-logo.json", "/logo.svg", "/favicon.png") or path.startswith("/custom-logo."):
+            import mimetypes
+            pub_dir = "/usr/lib/node_modules/genieacs/public"
+            fname = os.path.basename(path)
+            fpath = os.path.join(pub_dir, fname)
+            if os.path.isfile(fpath):
+                ctype, _ = mimetypes.guess_type(fpath)
+                if fname.endswith(".svg"):
+                    ctype = "image/svg+xml"
+                with open(fpath, "rb") as lf:
+                    data = lf.read()
+                self.send_response(200)
+                self.send_header("Content-Type", ctype or "application/octet-stream")
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(data)
+            else:
+                self.send_response(404)
+                self.end_headers()
+            return
         if path == "/api/customer/auth_config":
             cfgs = get_config()
             otp_enabled = cfgs.get("agent.otp.enabled", "true").lower() in ("true", "1", "yes")
