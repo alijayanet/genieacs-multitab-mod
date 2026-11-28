@@ -246,7 +246,7 @@ if [ -n "$MOD_ARCHIVE" ] && [ -f "$MOD_ARCHIVE" ]; then
   fi
   
   if [ -n "$GENIE_DIR" ]; then
-    tar -zxf "$MOD_ARCHIVE" --strip-components=1 -C "$GENIE_DIR/" 2>/dev/null || tar -zxf "$MOD_ARCHIVE" -C "$GENIE_DIR/"
+    tar -zxf "$MOD_ARCHIVE" --exclude='custom-logo.*' --strip-components=1 -C "$GENIE_DIR/" 2>/dev/null || tar -zxf "$MOD_ARCHIVE" --exclude='custom-logo.*' -C "$GENIE_DIR/"
     if [ -d "$GENIE_DIR/genieacs/public" ]; then
       cp -rf "$GENIE_DIR/genieacs/"* "$GENIE_DIR/"
       rm -rf "$GENIE_DIR/genieacs"
